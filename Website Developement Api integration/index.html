@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>MovieDB - Discover Movies & TV Shows</title>
+    <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>MovieDB</h1>
+            </div>
+            <div class="nav-menu">
+                <a href="#" class="nav-link active" data-page="home">Home</a>
+                <a href="#" class="nav-link" data-page="movies">Movies</a>
+                <a href="#" class="nav-link" data-page="tv">TV Shows</a>
+                <a href="#" class="nav-link" data-page="wishlist">Wishlist</a>
+            </div>
+            <div class="nav-search">
+                <input type="text" id="searchInput" placeholder="Search movies, TV shows...">
+                <button id="searchBtn">Search</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <section id="homePage" class="page active">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <h2>Discover Your Next Favorite Movie</h2>
+                <p>Explore thousands of movies and TV shows with streaming availability</p>
+            </div>
+
+            <!-- Trending Movies -->
+            <section class="content-section">
+                <h2 class="section-title">Trending Movies</h2>
+                <div id="trendingMovies" class="movie-grid"></div>
+            </section>
+
+            <!-- Popular Movies -->
+            <section class="content-section">
+                <h2 class="section-title">Popular Movies</h2>
+                <div id="popularMovies" class="movie-grid"></div>
+            </section>
+
+            <!-- Top Rated Movies -->
+            <section class="content-section">
+                <h2 class="section-title">Top Rated Movies</h2>
+                <div id="topRatedMovies" class="movie-grid"></div>
+            </section>
+        </section>
+
+        <!-- Movies Page -->
+        <section id="moviesPage" class="page">
+            <h2 class="page-title">All Movies</h2>
+            <div class="filter-bar">
+                <select id="genreFilter">
+                    <option value="">All Genres</option>
+                </select>
+                <select id="sortFilter">
+                    <option value="popularity.desc">Popularity</option>
+                    <option value="release_date.desc">Release Date</option>
+                    <option value="vote_average.desc">Weighted Rating</option>
+                </select>
+            </div>
+            <div id="moviesList" class="movie-grid"></div>
+            <div class="pagination">
+                <button id="prevPage" class="pagination-btn">Previous</button>
+                <span id="currentPage">Page 1</span>
+                <button id="nextPage" class="pagination-btn">Next</button>
+            </div>
+        </section>
+
+        <!-- TV Shows Page -->
+        <section id="tvPage" class="page">
+            <h2 class="page-title">TV Shows</h2>
+            <div class="filter-bar">
+                <select id="tvGenreFilter">
+                    <option value="">All Genres</option>
+                </select>
+                <select id="tvSortFilter">
+                    <option value="popularity.desc">Popularity</option>
+                    <option value="first_air_date.desc">First Air Date</option>
+                    <option value="vote_average.desc">Weighted Rating</option>
+                </select>
+            </div>
+            <div id="tvShowsList" class="movie-grid"></div>
+            <div class="pagination">
+                <button id="tvPrevPage" class="pagination-btn">Previous</button>
+                <span id="tvCurrentPage">Page 1</span>
+                <button id="tvNextPage" class="pagination-btn">Next</button>
+            </div>
+        </section>
+
+        <!-- Search Results Page -->
+        <section id="searchPage" class="page">
+            <h2 class="page-title">Search Results</h2>
+            <div id="searchResults" class="movie-grid"></div>
+        </section>
+
+        <!-- Movie Detail Page -->
+        <section id="detailPage" class="page">
+            <button id="backBtn" class="back-btn">← Back</button>
+            <div id="movieDetails" class="movie-detail-container"></div>
+        </section>
+
+        <!-- Wishlist Page -->
+        <section id="wishlistPage" class="page">
+            <h2 class="page-title">My Wishlist</h2>
+            <div id="wishlistContent" class="movie-grid"></div>
+            <div id="emptyWishlist" class="empty-state" style="display: none;">
+                <p>Your wishlist is empty.</p>
+                <p>Start adding movies and TV shows to your wishlist!</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 MovieDB. Powered by TMDB and WatchMode APIs.</p>
+    </footer>
+
+    <script src="config.js?v=2"></script>
+    <script src="tmdb-api.js?v=2"></script>
+    <script src="watchmode-api.js?v=2"></script>
+    <script src="app.js?v=2"></script>
+</body>
+</html>
+
